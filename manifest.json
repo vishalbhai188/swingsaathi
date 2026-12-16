@@ -1,0 +1,10 @@
+{
+  "name": "SwingSaathi 2.0",
+  "short_name": "SwingSaathi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6ff",
+  "theme_color": "#635bff",
+  "description": "A learning and virtual stock-trading companion."
+}
