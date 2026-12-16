@@ -1,257 +1,44 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SwingSaathi</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#635bff"><meta name="description" content="SwingSaathi - learn, track and practise trading with virtual money.">
+<link rel="manifest" href="./manifest.json"><title>SwingSaathi 2.0</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f8f6;color:#20332a;font-family:Arial,sans-serif}
-header{background:#fff;padding:17px;border-bottom:1px solid #e4ebe6;position:sticky;top:0;z-index:5}
-header h2{margin:0;color:#16834c}
-main{padding:15px;max-width:850px;margin:auto;padding-bottom:90px}
-.card{background:white;border:1px solid #e5ece7;border-radius:14px;padding:15px;margin-bottom:14px}
-.muted{color:#718078;font-size:13px}
-.green{color:#13864b}
-.red{color:#d44848}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e5ece7;display:flex;justify-content:space-around;padding:10px 2px;z-index:10}
-nav button{border:0;background:none;color:#64746a;font-size:12px;padding:7px 3px}
-nav button.active{color:#13864b;font-weight:bold}
-button,.btn{border:0;border-radius:9px;padding:10px 14px;background:#16834c;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#edf5ef;color:#16834c}
-input{width:100%;padding:12px;border:1px solid #dce5df;border-radius:9px;margin:8px 0}
-.stock{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid #edf1ee}
-.stock:last-child{border:0}
-.stock strong{font-size:15px}
-.stock small{display:block;color:#758078;margin-top:5px}
-.price{text-align:right;font-weight:bold}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.metric{background:#f4f8f5;padding:10px;border-radius:9px}
-.metric small{display:block;color:#748078;font-size:11px}
-.metric b{font-size:13px}
-.actions{display:flex;gap:8px;margin-top:12px}
-.actions button{flex:1}
-.hidden{display:none}
+:root{--bg:#f5f6ff;--card:#fff;--ink:#17213b;--muted:#7b849d;--line:#e9eaf4;--purple:#6558f5;--blue:#3987ff;--green:#13b981;--red:#ef5570;--orange:#ffad42;--shadow:0 10px 30px #25265c12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0}.app{display:flex;min-height:100vh}.sidebar{width:240px;background:#171b3a;color:#fff;padding:22px 14px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:850;padding:4px 10px 26px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#8d7cff,#32d6a0);display:grid;place-items:center;font-size:21px}.nav{display:grid;gap:6px}.nav button{color:#b9bfdc;background:transparent;text-align:left;padding:12px 14px;border-radius:12px;font-weight:650}.nav button.active,.nav button:hover{background:#ffffff19;color:#fff}.side-note{margin-top:auto;background:#ffffff12;border:1px solid #ffffff1c;padding:14px;border-radius:15px;color:#c9cdeb;font-size:12px;line-height:1.5}.main{margin-left:240px;width:calc(100% - 240px);padding:24px 28px 45px;max-width:1600px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.eyebrow{color:var(--muted);font-size:12px}.top h1{margin:3px 0;font-size:25px}.top-right{display:flex;gap:10px;align-items:center}.pill{background:#eeedff;color:var(--purple);padding:9px 13px;border-radius:99px;font-weight:750}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#d9f7eb;color:#087d58;font-weight:800}.page{display:none}.page.active{display:block}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow)}.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:80px;height:80px;border-radius:50%;right:-28px;top:-32px;background:var(--bubble,#eeeaff)}.stat .label{color:var(--muted);font-size:12px}.stat .value{font-size:25px;font-weight:850;margin:8px 0 4px;letter-spacing:-.6px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.muted{color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 0 13px;gap:12px}.section-head h2{font-size:17px;margin:0}.btn{padding:10px 14px;border-radius:11px;background:#eeedff;color:var(--purple);font-weight:750}.btn.primary{background:linear-gradient(135deg,#6d5df7,#4389ff);color:white}.btn.green{background:#e4fbf2;color:#07865b}.btn.red{background:#fff0f2;color:#d93c5c}.btn.dark{background:#222747;color:white}.btn.small{padding:7px 10px;font-size:12px}.row{display:flex;align-items:center;gap:10px}.between{display:flex;align-items:center;justify-content:space-between;gap:10px}.two{grid-template-columns:1.4fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}td{font-weight:650}tr:last-child td{border-bottom:0}.stock-symbol{font-weight:850}.stock-name{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fbfbff;outline:none}.search:focus{border-color:var(--purple)}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{padding:7px 11px;border-radius:99px;background:#f0f1f8;color:#68718b;font-size:12px;font-weight:700}.chip.active{background:#eae8ff;color:var(--purple)}.hero{background:linear-gradient(120deg,#5e52e8,#3889fa 65%,#20c997);color:#fff;border:0;position:relative;overflow:hidden}.hero h2{font-size:23px;margin:0 0 8px}.hero p{color:#e6e8ff;margin:0 0 17px;max-width:520px;line-height:1.5}.hero .orb{position:absolute;right:35px;top:-55px;width:210px;height:210px;border:28px solid #ffffff18;border-radius:50%}.hero .orb:after{content:"";position:absolute;inset:25px;border:18px solid #ffffff16;border-radius:50%}.hero>*{position:relative}.hero .orb{position:absolute}.empty{text-align:center;padding:30px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.notice{padding:12px 14px;border-radius:12px;background:#fff7e8;color:#95600b;font-size:12px;line-height:1.5}.bluebox{background:#eef4ff;border-radius:14px;padding:14px;color:#4265b8;font-size:12px;line-height:1.5}.progress{height:8px;background:#eff0f7;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,#6b5cf6,#23c99a);border-radius:99px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.mobile-nav{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#202541;color:#fff;padding:12px 17px;border-radius:12px;z-index:20;box-shadow:var(--shadow);display:none}.bar{height:10px;background:#eff0f7;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,#6d5df7,#20c997)}.lesson{border:1px solid var(--line);padding:14px;border-radius:14px}.lesson.done{background:#f0fff8;border-color:#c8f4e1}
+@media(max-width:950px){.sidebar{width:205px}.main{margin-left:205px;width:calc(100% - 205px);padding:20px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:650px){.sidebar{display:none}.main{margin:0;width:100%;padding:16px 13px 90px}.top h1{font-size:21px}.top{margin-bottom:16px}.stats{gap:9px}.card{padding:14px;border-radius:16px}.stat .value{font-size:21px}.three{grid-template-columns:1fr}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #25265c0c}.mobile-nav button{background:transparent;color:#8a91a7;font-size:10px;display:grid;justify-items:center;gap:3px;min-width:48px}.mobile-nav button.active{color:var(--purple);font-weight:800}.mobile-nav span{font-size:19px}.hero .orb{right:-70px}.top-right .pill{display:none}}
 </style>
 </head>
 <body>
-<header><h2>📈 SwingSaathi</h2><div class="muted">Your stock market practice companion</div></header>
-<main>
-<section id="home">
-<div class="card">
-<h3>Paper Trading Balance</h3>
-<h2 id="balance">₹10,00,000</h2>
-<div class="muted">Virtual money · Not real investments</div>
-</div>
-<div class="card">
-<h3>Market Overview</h3>
-<div id="marketStatus" class="muted">Loading stocks...</div>
-</div>
-<div class="card"><h3>Watchlist</h3><div id="homeStocks"></div></div>
+<div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">↗</div> SwingSaathi</div>
+<nav class="nav" id="sideNav">
+<button data-page="dashboard" class="active">◫ &nbsp; Dashboard</button><button data-page="market">▥ &nbsp; Market</button><button data-page="watchlist">☆ &nbsp; Watchlist</button><button data-page="portfolio">▣ &nbsp; Portfolio</button><button data-page="trade">⇄ &nbsp; Paper Trading</button><button data-page="alerts">◉ &nbsp; Price Alerts</button><button data-page="journal">▤ &nbsp; Trading Journal</button><button data-page="analytics">▧ &nbsp; Analytics</button><button data-page="screener">⌕ &nbsp; Screener</button><button data-page="academy">▱ &nbsp; Academy</button><button data-page="settings">⚙ &nbsp; Settings</button></nav>
+<div class="side-note">Practice patiently. Protect your capital. This is a virtual trading simulator, not investment advice.</div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow" id="greeting">YOUR TRADING WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div><div class="top-right"><div class="pill">● Paper mode</div><div class="avatar" id="avatar">S</div></div></header>
+<section id="dashboard" class="page active">
+<div class="card hero"><div class="orb"></div><h2>Build discipline before profits.</h2><p>Track the market, practise strategies with virtual money and learn from every trade — without risking real capital.</p><button class="btn" onclick="go('trade')">Start paper trading →</button></div>
+<div class="grid stats" style="margin-top:16px">
+<div class="card stat" style="--bubble:#eeeaff"><div class="label">Virtual balance</div><div class="value" id="dCash">₹10,00,000</div><div class="muted">Available to practise</div></div>
+<div class="card stat" style="--bubble:#e2fbf1"><div class="label">Portfolio value</div><div class="value" id="dValue">₹10,00,000</div><div class="muted">Cash + holdings</div></div>
+<div class="card stat" style="--bubble:#fff0e2"><div class="label">Total P&L</div><div class="value" id="dPnl">₹0</div><div class="muted" id="dPnlPct">0.00% return</div></div>
+<div class="card stat" style="--bubble:#e8f2ff"><div class="label">Open positions</div><div class="value" id="dPositions">0</div><div class="muted">Paper holdings</div></div></div>
+<div class="grid two"><div class="card"><div class="section-head"><h2>Market watch</h2><button class="btn small" onclick="go('market')">View market</button></div><div id="dashMarket" class="table-wrap"></div></div>
+<div class="card"><div class="section-head"><h2>Your activity</h2><button class="btn small" onclick="go('journal')">Journal</button></div><div id="dashActivity"></div><div class="bluebox" style="margin-top:12px">Tip: write down your setup, entry reason and risk before every paper trade.</div></div></div>
 </section>
-
-<section id="market" class="hidden">
-<div class="card">
-<h3>NSE Market</h3>
-<input id="search" placeholder="Search stock name or symbol..." oninput="renderMarket()">
-<div id="marketStatus2" class="muted"></div>
-<div id="marketStocks"></div>
-</div>
-</section>
-
-<section id="watchlist" class="hidden">
-<div class="card"><h3>My Watchlist</h3><div id="watchStocks"></div></div>
-</section>
-
-<section id="portfolio" class="hidden">
-<div class="card"><h3>My Portfolio</h3><div id="portfolioStocks"></div></div>
-</section>
-
-<section id="history" class="hidden">
-<div class="card"><h3>Trade History</h3><div id="historyList"></div></div>
-</section>
-
-<section id="account" class="hidden">
-<div class="card">
-<h3>Account</h3>
-<p class="muted">SwingSaathi Paper Trading</p>
-<p>Virtual starting balance: ₹10,00,000</p>
-<button class="secondary" onclick="resetAccount()">Reset paper account</button>
-</div>
-</section>
-</main>
-
-<nav>
-<button class="active" onclick="showTab('home',this)">Home</button>
-<button onclick="showTab('market',this)">Market</button>
-<button onclick="showTab('watchlist',this)">Watchlist</button>
-<button onclick="showTab('portfolio',this)">Portfolio</button>
-<button onclick="showTab('history',this)">History</button>
-<button onclick="showTab('account',this)">Account</button>
-</nav>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL="https://qhzfljnehytwbuwzhswg.supabase.co";
-const SUPABASE_KEY="sb_publishable_CDCJAkaPYy-TdG3pPrgQ-Q_OpdVXJBk";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
-let stocks=[];
-let watchlist=JSON.parse(localStorage.getItem("ss_watch")||'["RELIANCE","HAL","SBIN"]');
-let account=JSON.parse(localStorage.getItem("ss_account")||'{"cash":1000000,"holdings":{},"history":[]}');
-
-function save(){
- localStorage.setItem("ss_watch",JSON.stringify(watchlist));
- localStorage.setItem("ss_account",JSON.stringify(account));
-}
-function money(n){
- return n==null||!Number.isFinite(Number(n))?"—":"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
-}
-function val(o,keys){
- for(const k of keys){
-  if(o && o[k]!==undefined && o[k]!==null && o[k]!==""){
-   const n=Number(String(o[k]).replace(/[₹,% ,]/g,""));
-   if(Number.isFinite(n))return n;
-  }
- }
- return null;
-}
-function normalizePrice(data){
- const d=data?.data||data?.stock||data?.result||data||{};
- return {
-  price:val(d,["nsePrice","lastPrice","currentPrice","ltp","price","close"]),
-  high:val(d,["yearHigh","52WeekHigh","high52","high"]),
-  low:val(d,["yearLow","52WeekLow","low52","low"]),
-  change:val(d,["percentChange","pChange","changePercent","percentageChange"])
- };
-}
-async function fetchPrice(stock){
- try{
-  const {data,error}=await sb.functions.invoke("stock-price",{body:{name:stock.name}});
-  if(error)throw error;
-  if(!data||data.success===false)throw new Error(data?.error||"No price data");
-  const p=normalizePrice(data);
-  stock.price=p.price;
-  stock.yearHigh=p.high;
-  stock.yearLow=p.low;
-  stock.change=p.change;
-  stock.priceError=p.price===null;
-  return p.price!==null;
- }catch(e){
-  console.error("Price error:",stock.symbol,e);
-  stock.priceError=true;
-  return false;
- }
-}
-async function loadStocks(){
- document.getElementById("marketStatus").textContent="Loading NSE stock list...";
- try{
-  const {data,error}=await sb.functions.invoke("stock-price",{body:{action:"list"}});
-  if(error)throw error;
-  const list=Array.isArray(data)?data:(data?.stocks||data?.data||[]);
-  if(!list.length)throw new Error("Stock list empty");
-  stocks=list.map(s=>({
-   symbol:s.symbol||s.Symbol,
-   name:s.name||s.companyName||s.NAME||s.symbol,
-   price:null,yearHigh:null,yearLow:null,change:null
-  })).filter(s=>s.symbol);
-  document.getElementById("marketStatus").textContent=stocks.length+" NSE stocks loaded";
-  document.getElementById("marketStatus2").textContent=stocks.length+" stocks loaded";
-  renderAll();
-  await refreshPrices();
- }catch(e){
-  console.error(e);
-  document.getElementById("marketStatus").textContent="Stock list error: "+e.message;
- }
-}
-async function refreshPrices(){
- const needed=[...new Set([...watchlist,...Object.keys(account.holdings)])];
- let count=0;
- for(const symbol of needed){
-  const s=stocks.find(x=>x.symbol===symbol);
-  if(s && await fetchPrice(s))count++;
-  renderAll();
- }
- document.getElementById("marketStatus").textContent=
- "Prices updated for "+count+" stocks · Refresh: 15 min";
- renderAll();
-}
-function stockHTML(s){
- const change=s.change;
- return `<div class="stock">
- <div><strong>${escapeHTML(s.symbol)}</strong><small>${escapeHTML(s.name)}</small>
- <small>52W High: ${money(s.yearHigh)} · Low: ${money(s.yearLow)}</small></div>
- <div class="price">${money(s.price)}
- <small class="${change>=0?'green':'red'}">${change===null?'':(change>0?'+':'')+change.toFixed(2)+'%'}</small>
- <small>${s.priceError?'Price unavailable':''}</small></div></div>`;
-}
-function escapeHTML(x){
- return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function renderMarket(){
- const q=(document.getElementById("search").value||"").toLowerCase();
- const list=stocks.filter(s=>s.symbol.toLowerCase().includes(q)||s.name.toLowerCase().includes(q)).slice(0,200);
- document.getElementById("marketStocks").innerHTML=list.map(s=>`
- <div class="card">${stockHTML(s)}
- <div class="actions">
- <button class="secondary" onclick="toggleWatch('${escapeHTML(s.symbol)}')">${watchlist.includes(s.symbol)?"Remove Watchlist":"Add Watchlist"}</button>
- <button onclick="trade('${escapeHTML(s.symbol)}','buy')">Buy</button>
- </div></div>`).join("")||"No stocks found";
-}
-function renderAll(){
- const watched=stocks.filter(s=>watchlist.includes(s.symbol));
- document.getElementById("homeStocks").innerHTML=watched.map(stockHTML).join("")||"No watchlist stocks";
- document.getElementById("watchStocks").innerHTML=watched.map(s=>`
- <div class="card">${stockHTML(s)}
- <button class="secondary" onclick="toggleWatch('${escapeHTML(s.symbol)}')">Remove</button>
- <button onclick="trade('${escapeHTML(s.symbol)}','buy')">Buy</button></div>`).join("")||"No stocks in watchlist";
- document.getElementById("balance").textContent=money(account.cash);
- document.getElementById("portfolioStocks").innerHTML=Object.entries(account.holdings).filter(([k,v])=>v.qty>0).map(([symbol,h])=>{
- const s=stocks.find(x=>x.symbol===symbol);
- return `<div class="card"><b>${escapeHTML(symbol)}</b><p>Quantity: ${h.qty}</p><p>Average: ${money(h.avg)}</p><p>Current: ${money(s?.price)}</p><button onclick="trade('${escapeHTML(symbol)}','sell')">Sell</button></div>`;
- }).join("")||"No holdings";
- document.getElementById("historyList").innerHTML=account.history.slice().reverse().map(t=>
- `<div class="stock"><div><b>${t.side.toUpperCase()} ${escapeHTML(t.symbol)}</b><small>${escapeHTML(t.date)}</small></div><div>${t.qty} × ${money(t.price)}</div></div>`
- ).join("")||"No trades yet";
- if(!document.getElementById("market").classList.contains("hidden"))renderMarket();
-}
-function toggleWatch(symbol){
- watchlist=watchlist.includes(symbol)?watchlist.filter(x=>x!==symbol):[...watchlist,symbol];
- save();renderAll();
-}
-function trade(symbol,side){
- const s=stocks.find(x=>x.symbol===symbol);
- if(!s||!s.price){alert("Price unavailable. Try refreshing prices first.");return;}
- const qty=Number(prompt("Enter quantity for "+side+" "+symbol));
- if(!Number.isInteger(qty)||qty<=0)return;
- if(side==="buy"){
-  const cost=qty*s.price;
-  if(cost>account.cash){alert("Insufficient virtual cash");return;}
-  const h=account.holdings[symbol]||{qty:0,avg:0};
-  h.avg=(h.avg*h.qty+cost)/(h.qty+qty);
-  h.qty+=qty;account.holdings[symbol]=h;account.cash-=cost;
- }else{
-  const h=account.holdings[symbol];
-  if(!h||h.qty<qty){alert("Not enough shares");return;}
-  h.qty-=qty;account.cash+=qty*s.price;
- }
- account.history.push({symbol,side,qty,price:s.price,date:new Date().toLocaleString("en-IN")});
- save();renderAll();
-}
-function resetAccount(){
- if(!confirm("Reset all paper trading data?"))return;
- account={cash:1000000,holdings:{},history:[]};save();renderAll();
-}
-function showTab(id,btn){
- document.querySelectorAll("main section").forEach(x=>x.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");renderAll();
-}
-loadStocks();
-setInterval(refreshPrices,15*60*1000);
-</script>
-</body>
-  </html>
-  
+<section id="market" class="page"><div class="card"><div class="between"><div><h2 style="margin:0 0 5px">NSE market explorer</h2><div class="muted">Search stocks and view available price data</div></div><button class="btn primary" onclick="loadMarket()">↻ Refresh</button></div><div class="field"><input id="marketSearch" class="search" placeholder="Search company or symbol..." oninput="renderMarket()"></div><div class="chips"><span class="chip active">NSE equities</span><span class="chip">Price data may be delayed</span></div><div id="marketTable" class="table-wrap" style="margin-top:12px"><div class="empty">Loading market list…</div></div></div></section>
+<section id="watchlist" class="page"><div class="card"><div class="section-head"><div><h2>My watchlist</h2><div class="muted">Keep an eye on stocks you follow</div></div><button class="btn primary" onclick="go('market')">＋ Add stocks</button></div><div id="watchTable" class="table-wrap"></div></div></section>
+<section id="portfolio" class="page"><div class="grid stats"><div class="card stat"><div class="label">Invested amount</div><div class="value" id="pInvested">₹0</div></div><div class="card stat"><div class="label">Current value</div><div class="value" id="pCurrent">₹0</div></div><div class="card stat"><div class="label">Unrealised P&L</div><div class="value" id="pUnreal">₹0</div></div><div class="card stat"><div class="label">Cash available</div><div class="value" id="pCash">₹10,00,000</div></div></div><div class="card"><div class="section-head"><h2>Holdings</h2><button class="btn small" onclick="refreshPrices()">↻ Update prices</button></div><div id="portfolioTable" class="table-wrap"></div></div></section>
+<section id="trade" class="page"><div class="grid two"><div class="card"><h2 style="margin-top:0">Place paper order</h2><div class="notice">Orders use virtual money only. Market price is used when available; otherwise you can enter a practice price manually.</div><div class="field"><label>Stock symbol / company</label><input id="tradeSymbol" list="stockOptions" placeholder="e.g. RELIANCE"><datalist id="stockOptions"></datalist></div><div class="field"><label>Order type</label><select id="tradeSide"><option value="BUY">BUY</option><option value="SELL">SELL</option></select></div><div class="field"><label>Quantity</label><input id="tradeQty" type="number" min="1" value="1"></div><div class="field"><label>Execution price (₹)</label><input id="tradePrice" type="number" min="0.05" step="0.05" placeholder="Enter price if auto price unavailable"></div><div class="field"><label>Order note (optional)</label><input id="tradeNote" placeholder="Why are you taking this trade?"></div><button class="btn primary" style="width:100%" onclick="placeTrade()">Confirm virtual order</button><div id="tradeMessage" class="muted" style="margin-top:10px"></div></div>
+<div class="card"><h2 style="margin-top:0">Trading rules</h2><div class="lesson"><b>1. Define risk first</b><p class="muted">Decide your invalidation level before entry.</p></div><div class="lesson" style="margin-top:9px"><b>2. Avoid overtrading</b><p class="muted">Wait for your setup. No setup means no trade.</p></div><div class="lesson" style="margin-top:9px"><b>3. Review the journal</b><p class="muted">A good process matters more than one winning trade.</p></div><div class="bluebox" style="margin-top:12px">Virtual starting capital: ₹10,00,000. You can reset it from Settings.</div></div></div><div class="card" style="margin-top:16px"><div class="section-head"><h2>Recent paper orders</h2></div><div id="tradeHistory" class="table-wrap"></div></div></section>
+<section id="alerts" class="page"><div class="grid two"><div class="card"><h2 style="margin-top:0">Create price alert</h2><div class="field"><label>Stock symbol</label><input id="alertSymbol" placeholder="e.g. HAL"></div><div class="field"><label>Condition</label><select id="alertCondition"><option value="above">Price goes above</option><option value="below">Price goes below</option></select></div><div class="field"><label>Target price (₹)</label><input id="alertTarget" type="number" min="0.05" step=".05" placeholder="e.g. 4500"></div><button class="btn primary" onclick="addAlert()">＋ Save alert</button></div><div class="card"><h2 style="margin-top:0">Alert status</h2><p class="muted">Alerts are checked when this app is open and price refresh succeeds. Browser notifications require permission.</p><button class="btn" onclick="enableNotifications()">Enable notifications</button><div id="notifyStatus" class="muted" style="margin-top:9px"></div></div></div><div class="card" style="margin-top:16px"><h2 style="margin-top:0">My alerts</h2><div id="alertList"></div></div></section>
+<section id="journal" class="page"><div class="grid two"><div class="card"><h2 style="margin-top:0">Add journal note</h2><div class="field"><label>Stock / setup</label><input id="journalStock" placeholder="e.g. SBIN - breakout"></div><div class="field"><label>Trade outcome</label><select id="journalOutcome"><option>Plan</option><option>Win</option><option>Loss</option><option>Breakeven</option></select></div><div class="field"><label>What did you learn?</label><input id="journalText" placeholder="Entry reason, mistake, lesson..."></div><button class="btn primary" onclick="addJournal()">Save journal entry</button></div><div class="card"><h2 style="margin-top:0">Journal checklist</h2><p class="muted">Before trading, ask yourself:</p><p>✓ Is the trend clear?</p><p>✓ Is my entry level defined?</p><p>✓ Is the stop-loss logical?</p><p>✓ Is reward worth the risk?</p></div></div><div class="card" style="margin-top:16px"><h2 style="margin-top:0">Trade journal</h2><div id="journalList"></div></div></section>
+<section id="analytics" class="page"><div class="grid stats"><div class="card stat"><div class="label">Closed trades</div><div class="value" id="aTrades">0</div></div><div class="card stat"><div class="label">Winning trades</div><div class="value" id="aWins">0</div></div><div class="card stat"><div class="label">Win rate</div><div class="value" id="aRate">0%</div></div><div class="card stat"><div class="label">Realised P&L</div><div class="value" id="aPnl">₹0</div></div></div><div class="grid two"><div class="card"><h2 style="margin-top:0">Performance overview</h2><div class="between"><span class="muted">Winning trades</span><b id="winText">0 / 0</b></div><div class="progress" style="margin:10px 0 20px"><span id="winBar" style="width:0%"></span></div><div class="bluebox">Analytics are calculated from your paper-trading sell orders. They are practice statistics, not a prediction of future returns.</div></div><div class="card"><h2 style="margin-top:0">Improve your process</h2><p class="muted">Review losses, compare planned and actual entries, and avoid changing strategy after one trade.</p><button class="btn" onclick="go('journal')">Open journal →</button></div></div></section>
+<section id="screener" class="page"><div class="card"><h2 style="margin-top:0">Quick stock screener</h2><p class="muted">Filter loaded stocks by price movement and 52-week range, where provider data is available.</p><div class="tabs"><button class="chip active" onclick="setScreener('all',this)">All</button><button class="chip" onclick="setScreener('up',this)">Gainers</button><button class="chip" onclick="setScreener('down',this)">Losers</button><button class="chip" onclick="setScreener('high',this)">Near 52W high</button><button class="chip" onclick="setScreener('low',this)">Near 52W low</button></div><div id="screenerTable" class="table-wrap"></div></div></section>
+<section id="academy" class="page"><div class="card hero"><h2>Learn. Practise. Review.</h2><p>Short lessons for building a sensible swing-trading process.</p></div><div class="grid three" style="margin-top:16px" id="lessons"></div><div class="card" style="margin-top:16px"><h2 style="margin-top:0">Knowledge check</h2><p>What should you decide before entering a trade?</p><div class="field"><select id="quizAnswer"><option value="">Choose answer</option><option value="a">Only the profit target</option><option value="b">Entry, invalidation/stop-loss and risk</option><option value="c">How many trades to take today</option></select></div><button class="btn primary" onclick="checkQuiz()">Check answer</button><div id="quizResult" style="margin-top:10px"></div></div></section>
+<section id="settings" class="page"><div class="grid two"><div class="card"><h2 style="margin-top:0">App settings</h2><div class="field"><label>Display name</label><input id="userName" placeholder="Your name"></div><button class="btn primary" onclick="saveName()">Save name</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="btn" onclick="exportData()">Export my data (JSON)</button><button class="btn red" style="margin-left:6px" onclick="resetApp()">Reset paper account</button></div><div class="card"><h2 style="margin-top:0">Data & privacy</h2><p class="muted">By default, watchlist, trades, alerts and journal are saved on this device in your browser. Clearing browser data can erase them. This version does not yet sync personal data across devices.</p><div class="notice">Never enter broker passwords, UPI PINs, card details or real trading credentials here.</div></div></div><div class="card" style="margin-top:16px"><h2 style="margin-top:0">About SwingSaathi</h2><p class="muted">Independent educational paper-trading tool. Not a broker, investment adviser, research analyst or exchange. Prices may be delayed, unavailable or inaccurate. Verify all market data independently.</p><p class="muted">Version 2.0 • Paper trading only • Corporate announcements intentionally excluded</p></div></section>
+</main></div>
+<nav class="mobile-nav" id="mobileNav"><button data-page="dashboard" class="active"><span>◫</span>Home</button><button data-page="market"><span>▥</span>Market</button><button data-page="watchlist"><span>☆</span>Watchlist</button><button data-page="portfolio"><span>▣</span>Portfolio</button><button data-page="trade"><span>⇄</span>Trade</button><button data-page="settings"><span>⚙</span>More</button></nav>
+<
